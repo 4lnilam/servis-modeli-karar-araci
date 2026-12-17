@@ -1,0 +1,6 @@
+senaryo_id,senaryo_adi,aciklama,sanal_masaustu,hazir_uygulama_yeterli,sunucu_yonetmek_ister,olay_tetiklemeli,beklenen_model
+1,Okul web sitesi,"Bilişim öğretmeni kendi kodunu yazıyor; hazır site yeterli değil; sunucu yönetmek istemiyor",Hayır,Hayır,Hayır,Hayır,PaaS
+2,Mobil oyun (skor tablosu ve bildirim),"Kısa ve olay tetiklemeli işler var; sunucu yönetmek istemiyor",Hayır,Hayır,Hayır,Evet,FaaS
+3,Muhasebe programı,"Küçük işletme; hazır bir yazılım yeterli",Hayır,Evet,Hayır,Hayır,SaaS
+4,Eski yazılımın buluta taşınması (bonus),"Özel bir işletim sistemi sürümü gerekiyor; sunucuyu kendisi yönetmek istiyor",Hayır,Hayır,Evet,Hayır,IaaS
+5,Uzaktan çalışan 20 kişilik ekip (bonus),"Her yerden erişilen sanal masaüstü gerekiyor",Evet,Hayır,Hayır,Hayır,DaaS

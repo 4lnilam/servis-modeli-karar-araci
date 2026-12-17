@@ -86,6 +86,32 @@ def interaktif_mod(sayilar):
     print(f"Önerilen model: {model} (müşteri {katman} katman yönetir)")
 
 
+def md_tablo(tablo):
+    """DataFrame'i Markdown tablosu metnine çevirir."""
+    baslik = "| " + " | ".join(tablo.columns) + " |"
+    ayirac = "|" + "---|" * len(tablo.columns)
+    satirlar = ["| " + " | ".join(str(d) for d in satir) + " |" for satir in tablo.values]
+    return "\n".join([baslik, ayirac] + satirlar)
+
+
+def senaryolari_test_et(yol, sayilar):
+    """Her senaryo için modeli önerir, beklenenle karşılaştırır ve sonuç tablosunu döndürür."""
+    senaryolar = pd.read_csv(yol, encoding="utf-8-sig")
+    katman_sozlugu = sayilar.set_index("model")["musteri_katman_sayisi"]
+    onerilenler = []
+    for _, satir in senaryolar.iterrows():  # senaryoları tek tek gez
+        onerilenler.append(modeli_oner(
+            evet_mi(satir["sanal_masaustu"]),
+            evet_mi(satir["hazir_uygulama_yeterli"]),
+            evet_mi(satir["sunucu_yonetmek_ister"]),
+            evet_mi(satir["olay_tetiklemeli"]),
+        ))
+    senaryolar["onerilen_model"] = onerilenler
+    senaryolar["dogru_mu"] = senaryolar["onerilen_model"] == senaryolar["beklenen_model"]
+    senaryolar["musteri_katman_sayisi"] = senaryolar["onerilen_model"].map(katman_sozlugu)
+    return senaryolar
+
+
 def main():
     CIKTI_KLASORU.mkdir(exist_ok=True)
 
@@ -94,7 +120,16 @@ def main():
     sayilar.to_csv(CIKTI_KLASORU / "katman_sayilari.csv", index=False, encoding="utf-8-sig")
     grafik_ciz(sayilar, CIKTI_KLASORU / "katman_grafigi.png")
 
+    sonuc = senaryolari_test_et(KOK / "data" / "senaryolar.csv", sayilar)
+    sonuc.to_csv(CIKTI_KLASORU / "senaryo_sonuclari.csv", index=False, encoding="utf-8-sig")
+    ozet = sonuc[["senaryo_id", "senaryo_adi", "beklenen_model", "onerilen_model",
+                  "dogru_mu", "musteri_katman_sayisi"]]
+    (CIKTI_KLASORU / "senaryo_sonuclari.md").write_text(
+        "# Senaryo sonuçları\n\n" + md_tablo(ozet) + "\n", encoding="utf-8")
+
     print(sayilar.to_string(index=False))
+    print(ozet.to_string(index=False))
+    print(f"{int(sonuc['dogru_mu'].sum())}/{len(sonuc)} senaryo beklenenle uyuştu.")
     print("Çıktılar 'outputs/' klasörüne kaydedildi.")
 
     if "--interaktif" in sys.argv:  # python servis_modeli_karar_araci.py --interaktif
