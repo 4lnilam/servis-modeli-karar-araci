@@ -1,0 +1,6 @@
+﻿model,musteri_katman_sayisi,saglayici_katman_sayisi
+IaaS,3,3
+PaaS,2,4
+SaaS,1,5
+FaaS,2,4
+DaaS,2,4
