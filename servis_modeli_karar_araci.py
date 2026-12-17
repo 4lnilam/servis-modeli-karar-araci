@@ -6,6 +6,7 @@ Sonuçlar outputs/ klasörüne dosya olarak kaydedilir.
 
 Çalıştırma:  python servis_modeli_karar_araci.py
 """
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -52,6 +53,39 @@ def grafik_ciz(sayilar, dosya):
     plt.close()
 
 
+def modeli_oner(sanal_masaustu, hazir_uygulama_yeterli, sunucu_yonetmek_ister, olay_tetiklemeli):
+    """Evet/Hayır (True/False) cevaplarına göre uygun servis modelini döndürür.
+
+    Sıra önemlidir: ilk uyan koşul kazanır (karar ağacı).
+    """
+    if sanal_masaustu:
+        return "DaaS"  # çalışanlara sanal masaüstü gerekiyor
+    if hazir_uygulama_yeterli:
+        return "SaaS"  # hazır uygulama yetiyorsa kod ve sunucu işi yok
+    if sunucu_yonetmek_ister:
+        return "IaaS"  # işletim sistemini kendisi yönetmek istiyor
+    if olay_tetiklemeli:
+        return "FaaS"  # kısa, olay tetiklemeli işler: sunucusuz fonksiyon
+    return "PaaS"  # kendi kodu var ama sunucuyla uğraşmak istemiyor
+
+
+def evet_mi(metin):
+    """'Evet' / 'e' yazılırsa True, diğer her şey için False döndürür."""
+    return str(metin).strip().lower() in ("evet", "e")
+
+
+def interaktif_mod(sayilar):
+    """Kullanıcıya 4 soru sorar, önerilen modeli ve müşteri katman sayısını yazdırır."""
+    print("Soruları Evet (e) veya Hayır (h) ile cevaplayın.")
+    sanal = evet_mi(input("Çalışanlara sanal masaüstü gerekli mi? "))
+    hazir = evet_mi(input("Hazır bir uygulama yeterli mi? "))
+    sunucu = evet_mi(input("Sunucu / işletim sistemini kendiniz yönetmek ister misiniz? "))
+    olay = evet_mi(input("İşleriniz kısa ve olay tetiklemeli mi? "))
+    model = modeli_oner(sanal, hazir, sunucu, olay)
+    katman = sayilar.set_index("model").loc[model, "musteri_katman_sayisi"]
+    print(f"Önerilen model: {model} (müşteri {katman} katman yönetir)")
+
+
 def main():
     CIKTI_KLASORU.mkdir(exist_ok=True)
 
@@ -62,6 +96,9 @@ def main():
 
     print(sayilar.to_string(index=False))
     print("Çıktılar 'outputs/' klasörüne kaydedildi.")
+
+    if "--interaktif" in sys.argv:  # python servis_modeli_karar_araci.py --interaktif
+        interaktif_mod(sayilar)
 
 
 if __name__ == "__main__":
