@@ -1,0 +1,7 @@
+katman,IaaS,PaaS,SaaS,FaaS,DaaS
+Uygulama,Müşteri,Müşteri,Sağlayıcı,Müşteri,Müşteri
+Veri,Müşteri,Müşteri,Müşteri,Müşteri,Müşteri
+İşletim sistemi,Müşteri,Sağlayıcı,Sağlayıcı,Sağlayıcı,Sağlayıcı
+Sunucu,Sağlayıcı,Sağlayıcı,Sağlayıcı,Sağlayıcı,Sağlayıcı
+Depolama,Sağlayıcı,Sağlayıcı,Sağlayıcı,Sağlayıcı,Sağlayıcı
+Ağ,Sağlayıcı,Sağlayıcı,Sağlayıcı,Sağlayıcı,Sağlayıcı
