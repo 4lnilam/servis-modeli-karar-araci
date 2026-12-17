@@ -1,0 +1,4 @@
+# Servis Modeli Karar Aracı - gerekli kütüphaneler (hepsi ücretsiz, açık kaynak)
+# Geliştirme ortamında denenen sürümler: pandas 3.0.1, matplotlib 3.10.8
+pandas>=2.0
+matplotlib>=3.7

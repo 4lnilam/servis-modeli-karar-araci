@@ -1,0 +1,28 @@
+# --- Gizli bilgiler (public repo: ASLA commit edilmez) ---
+.env
+.env.*
+*.key
+*.pem
+secrets/
+
+# --- Python ---
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+venv/
+.venv/
+
+# --- Yerel çalışma notları (public repoya girmez) ---
+CLAUDE.md
+YOL_HARITASI.md
+
+# --- Public repoya girmeyecek teslim/sunum dosyaları (LMS'ye ayrıca yüklenir) ---
+rapor/
+docs/yedek/
+*.pptx
+
+# --- İşletim sistemi / editör ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
